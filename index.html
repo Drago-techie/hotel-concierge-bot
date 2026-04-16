@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | AI Hotel Concierge</title>
+    <!-- Google Fonts: Inter and Playfair Display for a premium feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Optional for context, keeping it minimal) -->
+        <aside class="sidebar">
+            <div class="hotel-logo">
+                <h1>Luxe</h1>
+                <span>Grand Hotel</span>
+            </div>
+            <nav class="nav-links">
+                <div class="nav-slider"></div>
+                <a href="#" id="nav-concierge" class="active"><i class="icon-chat"></i> Concierge</a>
+                <a href="#" id="nav-mystay"><i class="icon-room"></i> My Stay</a>
+                <a href="#" id="nav-dining"><i class="icon-dining"></i> Dining</a>
+                <a href="#" id="nav-spa"><i class="icon-spa"></i> Spa & Wellness</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">JM</div>
+                <div class="user-info">
+                    <span class="user-name" id="ui-user-name">Guest</span>
+                    <span class="room-number" id="ui-room-number">Awaiting Room #</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area (Concierge View) -->
+        <main class="chat-area" id="view-concierge">
+            <header class="chat-header">
+                <div class="header-titles">
+                    <h2>AI Concierge</h2>
+                    <p>Always here to assist with your stay.</p>
+                </div>
+                <!-- Status indicator -->
+                <div class="status-indicator">
+                    <span class="dot"></span> Online
+                </div>
+            </header>
+
+            <div class="chat-window" id="chat-window">
+                <!-- Welcome Message -->
+                <div class="message system-message">
+                    <div class="message-content">
+                        <p>Welcome to the Luxe Grand Hotel.</p>
+                        <p>I am your personal AI Concierge. Before I can assist you with your stay or provide personalized local recommendations, could you please provide your <strong>Room Number</strong>?</p>
+                    </div>
+                    <div class="message-timestamp">Just now</div>
+                </div>
+
+                <!-- Messages will be injected here dynamically -->
+            </div>
+
+            <!-- Input Area -->
+            <footer class="chat-footer">
+                <form id="chat-form" class="input-form">
+                    <input type="text" id="chat-input" placeholder="Ask for recommendations, room service..." autocomplete="off" required />
+                    <button type="submit" id="send-btn" class="send-btn" aria-label="Send Message">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="3" fill="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="22 2 15 22 11 13 2 9"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <!-- Placeholder Views for other Tabs -->
+        <main class="chat-area dummy-view" id="view-mystay" style="display: none; align-items: center; justify-content: center; padding: 2rem; overflow-y: auto;">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <div class="profile-room">Room <span id="mystay-room-number">--</span></div>
+                </div>
+                <form id="profile-form" class="profile-form">
+                    <div class="form-group">
+                        <label for="profile-name">Full Name</label>
+                        <input type="text" id="profile-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-email">Email Address</label>
+                        <input type="email" id="profile-email" placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-phone">Phone Number</label>
+                        <input type="tel" id="profile-phone" placeholder="Enter your mobile number">
+                    </div>
+                    <button type="submit" class="btn-save">Save Details</button>
+                    <div id="profile-save-msg" class="save-msg"></div>
+                </form>
+            </div>
+        </main>
+
+        <main class="chat-area dummy-view menu-section" id="view-dining" style="display: none;">
+            <div class="menu-header">
+                <h2>In-Room Dining</h2>
+                <p>Curated culinary experiences delivered to your room.</p>
+            </div>
+            <div class="menu-grid">
+                <!-- Dining Item 1 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$45</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Breakfast</div>
+                        <h3 class="card-title">Luxe Signature Breakfast</h3>
+                        <p class="card-desc">Truffle scrambled eggs, smoked salmon, artisinal toast, and fresh pressed juice.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 20-30 min delivery</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Dining" data-item="Luxe Signature Breakfast" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Order Now</button>
+                    </div>
+                </div>
+                <!-- Dining Item 2 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$32</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Lunch</div>
+                        <h3 class="card-title">Wagyu Burger</h3>
+                        <p class="card-desc">Premium wagyu beef, aged cheddar, caramelized onions, truffle fries.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 30-40 min delivery</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Dining" data-item="Wagyu Burger" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Order Now</button>
+                    </div>
+                </div>
+                <!-- Dining Item 3 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$55</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Dinner</div>
+                        <h3 class="card-title">Pan-Seared Scallops</h3>
+                        <p class="card-desc">Hokkaido scallops, butternut squash purée, crispy pancetta, sage butter.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 40-50 min delivery</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Dining" data-item="Pan-Seared Scallops" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Order Now</button>
+                    </div>
+                </div>
+                <!-- Dining Item 4 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$18</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Dessert</div>
+                        <h3 class="card-title">Dark Chocolate Fondant</h3>
+                        <p class="card-desc">Molten center chocolate cake with Madagascar vanilla bean ice cream.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 15-20 min delivery</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Dining" data-item="Dark Chocolate Fondant" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Order Now</button>
+                    </div>
+                </div>
+                <!-- Dining Item 5 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1528735602780-2552fd46c7af?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$24</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Lunch</div>
+                        <h3 class="card-title">Classic Club Sandwich</h3>
+                        <p class="card-desc">Roasted turkey, crispy bacon, lettuce, tomato, and mayo on artisan bread.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 20-30 min delivery</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Dining" data-item="Classic Club Sandwich" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Order Now</button>
+                    </div>
+                </div>
+                <!-- Dining Item 6 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$28</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Dinner</div>
+                        <h3 class="card-title">Margherita Pizza</h3>
+                        <p class="card-desc">Wood-fired pizza with San Marzano tomatoes, fresh mozzarella, and basil.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 25-35 min delivery</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Dining" data-item="Margherita Pizza" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <main class="chat-area dummy-view menu-section" id="view-spa" style="display: none;">
+            <div class="menu-header">
+                <h2>Spa & Wellness</h2>
+                <p>Rejuvenate your body and mind with our signature treatments.</p>
+            </div>
+            <div class="menu-grid">
+                <!-- Spa Item 1 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$150</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Massage</div>
+                        <h3 class="card-title">Deep Tissue Therapy</h3>
+                        <p class="card-desc">Relieve muscle tension and improve circulation with this intensive 60-minute massage.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 60 min session</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Spa" data-item="Deep Tissue Therapy" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Book Session</button>
+                    </div>
+                </div>
+                <!-- Spa Item 2 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$120</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Facial</div>
+                        <h3 class="card-title">Radiance Reveal Facial</h3>
+                        <p class="card-desc">Restore your skin's natural glow with our organic botanical skincare products.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 45 min session</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Spa" data-item="Radiance Reveal Facial" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Book Session</button>
+                    </div>
+                </div>
+                <!-- Spa Item 3 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$80</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Wellness</div>
+                        <h3 class="card-title">Private Yoga Session</h3>
+                        <p class="card-desc">One-on-one yoga instruction tailored to your experience level and goals.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 60 min session</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Spa" data-item="Private Yoga Session" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Book Session</button>
+                    </div>
+                </div>
+                <!-- Spa Item 4 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$180</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Massage</div>
+                        <h3 class="card-title">Hot Stone Massage</h3>
+                        <p class="card-desc">Melt away stress with heated volcanic stones and soothing aromatic oils.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 90 min session</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Spa" data-item="Hot Stone Massage" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Book Session</button>
+                    </div>
+                </div>
+                <!-- Spa Item 5 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">$90</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Beauty</div>
+                        <h3 class="card-title">Luxe Manicure & Pedicure</h3>
+                        <p class="card-desc">Complete nail care treatment with exfoliation, massage, and premium polish.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> 60 min session</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Spa" data-item="Luxe Manicure & Pedicure" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Book Session</button>
+                    </div>
+                </div>
+                <!-- Spa Item 6 -->
+                <div class="activity-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80');">
+                        <div class="card-rating">Free</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-type">Facility</div>
+                        <h3 class="card-title">Thermal Suite Access</h3>
+                        <p class="card-desc">Access to the sauna, steam room, vitality pool, and relaxation lounge.</p>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="meta-icon">⏱️</i> All Day Access</div>
+                        </div>
+                        <button class="btn-save book-btn" data-type="Spa" data-item="Thermal Suite Access" style="margin-top: 1rem; width: 100%; padding: 0.75rem;">Reserve Entry</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
